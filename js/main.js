@@ -1154,15 +1154,15 @@ export function renderNavbar({ settings, auth }) {
     authWrap.append(
       el('a', {
         href: './login.html',
-        className: 'nav-login-link',
+        className: 'nav-signup-btn',
         dataset: { openAuth: 'signin' },
-        text: 'دخول',
+        text: 'تسجيل الدخول',
       }),
       el('a', {
         href: './login.html?tab=signup',
-        className: 'nav-signup-btn',
+        className: 'nav-login-link',
         dataset: { openAuth: 'signup' },
-        text: 'تسجيل',
+        text: 'إنشاء حساب',
       })
     );
   }
@@ -1305,13 +1305,13 @@ export function renderNavbar({ settings, auth }) {
         href: './login.html',
         className: 'btn btn-gold',
         dataset: { openAuth: 'signin' },
-        text: 'دخول',
+        text: 'تسجيل الدخول',
       }),
       el('a', {
         href: './login.html?tab=signup',
         className: 'btn btn-outline-light',
         dataset: { openAuth: 'signup' },
-        text: 'تسجيل',
+        text: 'إنشاء حساب',
       })
     );
   }
