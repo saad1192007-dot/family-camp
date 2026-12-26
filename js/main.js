@@ -737,9 +737,8 @@ export function createFacePortraitCropper({ stageEl, canvasEl, zoomInputEl, info
 
 export function resolveSettingsMedia(settings) {
   const s = settings || DEFAULT_SITE_SETTINGS;
-  const logoUrl = s.logo_path
-    ? getPublicAssetUrl(STORAGE_BUCKETS.SITE_ASSETS, s.logo_path) || DEFAULT_ASSETS.LOGO
-    : DEFAULT_ASSETS.LOGO;
+  // الشعار الرسمي المعتمد للمخيم ثابت دائماً دون أي أثر لشعارات قديمة
+  const logoUrl = DEFAULT_ASSETS.LOGO;
 
   const heroBgUrl = s.hero_bg_path
     ? getPublicAssetUrl(STORAGE_BUCKETS.SITE_ASSETS, s.hero_bg_path) || DEFAULT_ASSETS.HERO_BG
@@ -823,15 +822,9 @@ const NAV_ITEMS = [
   { href: './dashboard.html', label: 'لوحة التحكم', key: 'dashboard', adminOnly: true },
 ];
 
-const LOGO_URL_CACHE_KEY = 'hail-family-camp-logo-url';
-
-function syncCachedLogoUrl(logoUrl) {
+function clearLegacyLogoCache() {
   try {
-    if (logoUrl && /^https?:\/\//i.test(logoUrl)) {
-      localStorage.setItem(LOGO_URL_CACHE_KEY, logoUrl);
-    } else {
-      localStorage.removeItem(LOGO_URL_CACHE_KEY);
-    }
+    localStorage.removeItem('hail-family-camp-logo-url');
   } catch {
     // تجاهل أخطاء التخزين في التصفح الخاص
   }
@@ -905,7 +898,7 @@ export function renderNavbar({ settings, auth }) {
   const userIsAdmin = isAdmin(auth?.profile);
   const userIsActive = isActiveUser(auth?.profile);
   const { logoUrl } = resolveSettingsMedia(settings);
-  syncCachedLogoUrl(logoUrl);
+  clearLegacyLogoCache();
   const centerNavItems = NAV_ITEMS.filter((item) => !item.adminOnly);
   const visibleItems = NAV_ITEMS.filter((item) => !item.adminOnly || userIsAdmin);
 

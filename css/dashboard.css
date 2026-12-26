@@ -138,12 +138,13 @@
 }
 
 .live-preview-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(198, 164, 119, 0.6);
-  margin-bottom: 0.65rem;
+  width: 112px;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
+  border: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  margin-bottom: 0.5rem;
 }
 
 .live-preview-title {

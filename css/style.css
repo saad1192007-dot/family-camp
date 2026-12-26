@@ -1078,13 +1078,15 @@ input[type='file'].form-control::file-selector-button:hover {
 }
 
 .logo-lightbox-img {
-  width: min(380px, 82vw);
-  height: min(380px, 82vw);
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(222, 194, 154, 0.68);
-  background-color: var(--color-espresso);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 0 8px rgba(198, 164, 119, 0.14);
+  width: min(520px, 88vw);
+  height: auto;
+  max-height: 76vh;
+  border-radius: 0;
+  object-fit: contain;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.72));
 }
 
 .logo-lightbox-caption {

@@ -68,13 +68,15 @@
   }
 
   .navbar-logo {
-    width: 46px;
-    height: 46px;
+    width: auto;
+    height: 48px;
+    max-width: 96px;
   }
 
   .hero-custom-logo {
-    width: 100px;
-    height: 100px;
+    width: clamp(175px, 52vw, 225px);
+    height: auto;
+    max-height: 20svh;
   }
 
   .section,

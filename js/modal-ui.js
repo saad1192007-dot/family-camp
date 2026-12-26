@@ -5,34 +5,12 @@
 (function () {
   'use strict';
 
-  // تطبيق فوري للشعار المخزّن مؤقتاً (شعار الواجهة والشريط العلوي فقط دون تغيير أيقونة التبويب)
-  (function hydrateCachedBrandLogo() {
-    try {
-      var cachedLogo = localStorage.getItem('hail-family-camp-logo-url');
-      if (!cachedLogo || !/^https?:\/\//i.test(cachedLogo)) return;
-
-      var heroLogo = document.getElementById('heroCustomLogo');
-      if (heroLogo) {
-        heroLogo.src = cachedLogo;
-        heroLogo.classList.remove('hidden');
-      }
-      var navBrand = document.querySelector('#siteNavbar .navbar-brand');
-      if (navBrand) {
-        var existingNavLogo = navBrand.querySelector('.navbar-logo');
-        if (existingNavLogo) {
-          existingNavLogo.src = cachedLogo;
-        } else {
-          var img = document.createElement('img');
-          img.src = cachedLogo;
-          img.alt = 'شعار مخيم البدر';
-          img.className = 'navbar-logo';
-          navBrand.appendChild(img);
-        }
-      }
-    } catch (_) {
-      // تجاهل أخطاء التخزين
-    }
-  })();
+  // تنظيف أي أثر قديم لشعارات سابقة من ذاكرة المتصفح فوراً
+  try {
+    localStorage.removeItem('hail-family-camp-logo-url');
+  } catch (_) {
+    // تجاهل أخطاء التخزين
+  }
 
   function normalizeEmail(raw) {
     return String(raw || '').trim().toLowerCase();
