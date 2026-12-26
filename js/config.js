@@ -17,7 +17,7 @@ export const STORAGE_BUCKETS = Object.freeze({
 });
 
 export const DEFAULT_ASSETS = Object.freeze({
-  LOGO: null,
+  LOGO: './assets/logo/site-logo.jpg',
   HERO_BG: './assets/images/hail-hero.jpg',
   AVATAR: './assets/images/avatar-placeholder.svg',
   PHOTO: './assets/images/photo-placeholder.svg',

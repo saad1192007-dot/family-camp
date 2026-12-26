@@ -17,17 +17,22 @@
         iconLink.href = cachedLogo;
       }
       var heroLogo = document.getElementById('heroCustomLogo');
-      if (heroLogo && !heroLogo.getAttribute('src')) {
+      if (heroLogo) {
         heroLogo.src = cachedLogo;
         heroLogo.classList.remove('hidden');
       }
       var navBrand = document.querySelector('#siteNavbar .navbar-brand');
-      if (navBrand && !navBrand.querySelector('.navbar-logo')) {
-        var img = document.createElement('img');
-        img.src = cachedLogo;
-        img.alt = 'شعار مخيم البدر';
-        img.className = 'navbar-logo';
-        navBrand.appendChild(img);
+      if (navBrand) {
+        var existingNavLogo = navBrand.querySelector('.navbar-logo');
+        if (existingNavLogo) {
+          existingNavLogo.src = cachedLogo;
+        } else {
+          var img = document.createElement('img');
+          img.src = cachedLogo;
+          img.alt = 'شعار مخيم البدر';
+          img.className = 'navbar-logo';
+          navBrand.appendChild(img);
+        }
       }
     } catch (_) {
       // تجاهل أخطاء التخزين
