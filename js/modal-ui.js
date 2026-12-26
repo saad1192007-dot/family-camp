@@ -5,17 +5,12 @@
 (function () {
   'use strict';
 
-  // تطبيق فوري للشعار المخزّن مؤقتاً (أيقونة التبويب + شعار الواجهة/الشريط) لمنع وميض أي شعار قديم
+  // تطبيق فوري للشعار المخزّن مؤقتاً (شعار الواجهة والشريط العلوي فقط دون تغيير أيقونة التبويب)
   (function hydrateCachedBrandLogo() {
     try {
       var cachedLogo = localStorage.getItem('hail-family-camp-logo-url');
       if (!cachedLogo || !/^https?:\/\//i.test(cachedLogo)) return;
 
-      var iconLink = document.querySelector('link[rel="icon"]');
-      if (iconLink) {
-        iconLink.removeAttribute('type');
-        iconLink.href = cachedLogo;
-      }
       var heroLogo = document.getElementById('heroCustomLogo');
       if (heroLogo) {
         heroLogo.src = cachedLogo;

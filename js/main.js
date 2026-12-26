@@ -837,35 +837,6 @@ function syncCachedLogoUrl(logoUrl) {
   }
 }
 
-function updateDocumentFavicon(logoUrl) {
-  syncCachedLogoUrl(logoUrl);
-  let iconLink = document.querySelector('link[rel="icon"]');
-  if (!iconLink) {
-    iconLink = document.createElement('link');
-    iconLink.rel = 'icon';
-    document.head.appendChild(iconLink);
-  }
-  if (logoUrl) {
-    iconLink.removeAttribute('type');
-    iconLink.href = logoUrl;
-  } else {
-    iconLink.setAttribute('type', 'image/svg+xml');
-    iconLink.href = './assets/icons/favicon.svg';
-  }
-
-  let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-  if (logoUrl) {
-    if (!appleIcon) {
-      appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      document.head.appendChild(appleIcon);
-    }
-    appleIcon.href = logoUrl;
-  } else if (appleIcon) {
-    appleIcon.remove();
-  }
-}
-
 let logoLightboxEl = null;
 let logoLightboxImgEl = null;
 let logoLightboxCaptionEl = null;
@@ -934,7 +905,7 @@ export function renderNavbar({ settings, auth }) {
   const userIsAdmin = isAdmin(auth?.profile);
   const userIsActive = isActiveUser(auth?.profile);
   const { logoUrl } = resolveSettingsMedia(settings);
-  updateDocumentFavicon(logoUrl);
+  syncCachedLogoUrl(logoUrl);
   const centerNavItems = NAV_ITEMS.filter((item) => !item.adminOnly);
   const visibleItems = NAV_ITEMS.filter((item) => !item.adminOnly || userIsAdmin);
 
