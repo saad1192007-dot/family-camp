@@ -1722,7 +1722,7 @@ async function initHomePage({ settings, auth }) {
       const prio = getPriorityBadgeInfo(ann.priority);
       const firstImgPath = Array.isArray(ann.image_paths) ? ann.image_paths[0] : null;
       const fallbackThumb =
-        idx % 2 === 0 ? './assets/images/hail-hero.jpg' : './assets/images/hail-camp-majlis.jpg';
+        idx % 2 === 0 ? './assets/images/hail-hero.jpg' : './assets/images/hail-canyon.jpg';
       const thumbSrc = (firstImgPath && annThumbMap.get(firstImgPath)) || fallbackThumb;
       const isActivity = ann.category === 'activity';
       const showBadge = ann.is_pinned || isActivity || ann.priority !== 'normal';
