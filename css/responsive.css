@@ -158,8 +158,7 @@
 }
 
 @media (max-width: 520px) {
-  .kpi-grid,
-  .members-stats {
+  .kpi-grid {
     grid-template-columns: 1fr;
   }
 
