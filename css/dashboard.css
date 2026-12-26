@@ -1,0 +1,306 @@
+/* ==========================================================================
+   لوحة التحكم الإدارية وصفحة المقاضي — مظهر منظم وهادئ
+   ========================================================================== */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-card {
+  background-color: var(--color-surface-pure);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.3rem;
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  line-height: 1.25;
+}
+
+.kpi-sub {
+  font-size: 0.79rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* تبويبات لوحة التحكم */
+.dashboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-tab {
+  min-height: 40px;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dashboard-tab:hover {
+  background-color: rgba(43, 33, 24, 0.05);
+  color: var(--color-dark-brown);
+}
+
+.dashboard-tab.is-active {
+  background-color: var(--color-dark-brown);
+  color: var(--color-ivory);
+}
+
+.dashboard-panel {
+  display: none;
+}
+
+.dashboard-panel.is-active {
+  display: block;
+}
+
+/* تخطيط الإعدادات + المعاينة المباشرة */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.live-preview-sticky {
+  position: sticky;
+  top: calc(var(--navbar-height) + 1rem);
+}
+
+.live-preview-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-ivory);
+  box-shadow: var(--shadow-md);
+}
+
+.live-preview-badge {
+  background-color: var(--color-espresso);
+  color: var(--color-beige);
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-preview-hero {
+  position: relative;
+  min-height: 260px;
+  padding: 1.75rem 1.25rem;
+  background-color: var(--color-espresso);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-ivory);
+}
+
+.live-preview-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 12, 9, 0.6), rgba(20, 14, 10, 0.72));
+}
+
+.live-preview-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.live-preview-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(198, 164, 119, 0.6);
+  margin-bottom: 0.65rem;
+}
+
+.live-preview-title {
+  color: #fff;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  margin-bottom: 0.7rem;
+}
+
+.live-preview-title small {
+  display: block;
+  color: var(--color-sand-gold-light);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.live-preview-countdown {
+  display: inline-block;
+  font-size: 0.76rem;
+  background-color: rgba(18, 13, 9, 0.55);
+  border: 1px solid rgba(247, 241, 230, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.75rem;
+  color: var(--color-beige);
+  margin-bottom: 0.85rem;
+}
+
+.live-preview-btns {
+  display: flex;
+  justify-content: center;
+}
+
+.live-preview-btn-pill {
+  padding: 0.35rem 0.95rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--color-sand-gold);
+  color: var(--color-espresso);
+}
+
+.live-preview-welcome {
+  padding: 1.15rem 1.25rem;
+  text-align: center;
+  background-color: var(--color-surface-pure);
+}
+
+.live-preview-welcome h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+}
+
+.live-preview-welcome p {
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.live-preview-footer {
+  background-color: var(--color-espresso);
+  color: rgba(232, 217, 191, 0.8);
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* الجداول الإدارية وجدول المقاضي */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-surface-pure);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  background-color: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(247, 241, 230, 0.55);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* شريط التقدم للمقاضي */
+.progress-bar-wrap {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-beige);
+  overflow: hidden;
+  margin-top: 0.55rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--color-success);
+  border-radius: var(--radius-pill);
+  transition: width 0.35s ease;
+}
+
+/* إدارة الألبومات داخل لوحة التحكم */
+.admin-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.admin-album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.admin-album-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.audit-details-code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.77rem;
+  color: var(--color-text-muted);
+  direction: ltr;
+  text-align: left;
+  display: inline-block;
+  max-width: 280px;
+  word-break: break-word;
+}

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   صفحة الأعضاء: بطاقات بصورة شخصية مخصّصة للوجه + أداة قص الوجه التفاعلية
+   ========================================================================== */
+
+.members-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.stat-card {
+  background-color: var(--color-surface-pure);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-card-value {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  line-height: 1.25;
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.25rem;
+}
+
+.member-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #FAF4EA;
+  border: 1px solid rgba(139, 107, 69, 0.16);
+  box-shadow: 0 8px 24px rgba(43, 33, 24, 0.05);
+}
+
+.member-card.is-self {
+  border-color: rgba(198, 164, 119, 0.72);
+}
+
+/* إطار مربع 1:1 مخصّص لالتقاط الوجه بوضوح */
+.member-avatar-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #E5D7C1;
+  position: relative;
+}
+
+.member-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.member-card-content {
+  padding: 1.05rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: right;
+}
+
+.member-name {
+  font-size: 1.06rem;
+  margin-bottom: 0.12rem;
+}
+
+.member-nickname {
+  font-size: 0.85rem;
+  color: var(--color-heritage-brown);
+  font-weight: 500;
+  margin-bottom: 0.55rem;
+}
+
+.member-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.member-details {
+  width: 100%;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.7rem;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.member-bio {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+
+/* أداة ضبط وقص صورة الوجه (Face Portrait Cropper) */
+.face-cropper-box {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background-color: var(--color-ivory);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.face-cropper-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.face-cropper-stage {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--color-sand-gold);
+  background-color: #DFD0B8;
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.face-cropper-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.face-cropper-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* دليل بيضاوي ناعم لمساعدة المستخدم على توسيط الوجه فقط */
+.face-cropper-guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.face-cropper-guide::before {
+  content: '';
+  width: 62%;
+  height: 76%;
+  border-radius: 50% 50% 46% 46%;
+  border: 1.5px dashed rgba(255, 253, 249, 0.82);
+  box-shadow: 0 0 0 999px rgba(29, 22, 17, 0.24);
+}
+
+.face-cropper-controls {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.face-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+}
+
+.face-zoom-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--color-heritage-brown);
+}

@@ -1,0 +1,10 @@
+/*
+ * الخطوط العربية المعتمدة للموقع: Cairo و Tajawal
+ * يتم تحميلها افتراضياً من Google Fonts في ملفات HTML،
+ * ويمكن استضافة ملفات .woff2 محلياً داخل هذا المجلد (assets/fonts/)
+ * وتفعيل قواعد @font-face هنا في حال الرغبة بالعمل بدون اتصال خارجي.
+ */
+:root {
+  --font-heading: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}

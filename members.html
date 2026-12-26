@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأعضاء — مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://vtbpjswgnuhottaxqozj.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/navbar.css" />
+  <link rel="stylesheet" href="./css/members.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="members">
+  <header id="siteNavbar" class="site-navbar"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div>
+          <h1>الأعضاء</h1>
+          <p>أفراد العائلة المشاركون وحالة تأكيد الحضور.</p>
+        </div>
+        <div class="page-banner-actions">
+          <button id="openEditProfileBtn" type="button" class="btn btn-gold hidden">
+            تعديل ملفي الشخصي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="membersGateContainer"></div>
+
+        <div id="membersAppContent" class="hidden">
+          <div class="members-stats">
+            <div class="stat-card">
+              <span id="statTotalMembers" class="stat-card-value">0 / 40</span>
+              <span class="stat-card-label">إجمالي الأعضاء النشطين</span>
+            </div>
+            <div class="stat-card">
+              <span id="statConfirmed" class="stat-card-value">0</span>
+              <span class="stat-card-label">مؤكدون الحضور</span>
+            </div>
+            <div class="stat-card">
+              <span id="statUndecided" class="stat-card-value">0</span>
+              <span class="stat-card-label">لم يحدّدوا بعد</span>
+            </div>
+            <div class="stat-card">
+              <span id="statApologized" class="stat-card-value">0</span>
+              <span class="stat-card-label">معتذرون عن الحضور</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label for="memberSearchInput" class="sr-only">ابحث عن عضو</label>
+              <input
+                id="memberSearchInput"
+                type="search"
+                class="form-control search-input"
+                placeholder="ابحث بالاسم أو الكنية أو المدينة..."
+              />
+            </div>
+            <div class="filter-pills" role="group" aria-label="تصفية حسب حالة الحضور">
+              <button type="button" class="filter-pill is-active" data-attendance-filter="all">الكل</button>
+              <button type="button" class="filter-pill" data-attendance-filter="confirmed">مؤكد الحضور</button>
+              <button type="button" class="filter-pill" data-attendance-filter="undecided">لم يحدّد بعد</button>
+              <button type="button" class="filter-pill" data-attendance-filter="apologized">معتذر</button>
+            </div>
+          </div>
+
+          <div id="membersGrid" class="members-grid">
+            <div class="state-box" style="grid-column: 1 / -1;">
+              <div class="loading-spinner" aria-hidden="true"></div>
+              <p>جارٍ تحميل قائمة الأعضاء...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تعديل الملف الشخصي -->
+  <div id="editProfileModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="editProfileTitle">تعديل ملفي الشخصي</h3>
+        <button id="closeEditProfileModal" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div class="face-cropper-box">
+            <div class="face-cropper-top">
+              <div id="editFaceStage" class="face-cropper-stage" title="اسحب الصورة لتوسيط الوجه">
+                <canvas id="editFaceCanvas" class="face-cropper-canvas"></canvas>
+                <div class="face-cropper-guide" aria-hidden="true"></div>
+              </div>
+              <div class="face-cropper-controls">
+                <label for="editAvatarInput" class="form-label">صورة الوجه الشخصية (مربع 1:1)</label>
+                <input id="editAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                <div class="face-zoom-row">
+                  <label for="editFaceZoom">التقريب</label>
+                  <input id="editFaceZoom" type="range" min="1" max="2.5" step="0.05" value="1" disabled />
+                </div>
+                <span id="editAvatarCompressionInfo" class="form-hint">اختر صورتك الشخصية ثم حرّكها داخل الإطار البيضاوي لضبط الوجه فقط.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="editFullName" class="form-label">الاسم الكامل</label>
+              <input id="editFullName" type="text" class="form-control" maxlength="100" required />
+            </div>
+            <div class="form-group">
+              <label for="editDisplayName" class="form-label">الكنية أو الاسم المختصر</label>
+              <input id="editDisplayName" type="text" class="form-control" maxlength="60" placeholder="مثال: أبو محمد" />
+            </div>
+            <div class="form-group">
+              <label for="editPhone" class="form-label">رقم الجوال</label>
+              <input id="editPhone" type="tel" class="form-control" maxlength="30" />
+            </div>
+            <div class="form-group">
+              <label for="editCity" class="form-label">المدينة</label>
+              <input id="editCity" type="text" class="form-control" maxlength="60" />
+            </div>
+            <div class="form-group full-width">
+              <label for="editAttendance" class="form-label">حالة حضور المخيم</label>
+              <select id="editAttendance" class="form-select">
+                <option value="confirmed">مؤكد الحضور بإذن الله</option>
+                <option value="undecided">لم أحدّد بعد</option>
+                <option value="apologized">معتذر عن الحضور</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="editBio" class="form-label">كلمة ترحيبية مختصرة (اختياري)</label>
+              <textarea id="editBio" class="form-textarea" maxlength="300" placeholder="نبذة قصيرة أو رسالة لأفراد العائلة..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelEditProfileBtn" type="button" class="btn btn-outline">إلغاء</button>
+          <button id="saveProfileBtn" type="submit" class="btn btn-primary">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script defer src="./js/modal-ui.js"></script>
+  <script type="module" src="./js/members.js"></script>
+</body>
+</html>

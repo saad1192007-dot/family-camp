@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="صورة شخصية افتراضية">
+  <defs>
+    <linearGradient id="portraitBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E9DBC5"/>
+      <stop offset="100%" stop-color="#D5BF9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#portraitBg)"/>
+  <circle cx="160" cy="118" r="52" fill="#8B6B45" opacity="0.72"/>
+  <path d="M62 292 C72 224 112 194 160 194 C208 194 248 224 258 292 Z" fill="#8B6B45" opacity="0.72"/>
+</svg>

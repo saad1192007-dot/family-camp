@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="صورة افتراضية لألبوم المخيم">
+  <defs>
+    <linearGradient id="phSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A2B1F"/>
+      <stop offset="60%" stop-color="#8B6B45"/>
+      <stop offset="100%" stop-color="#E8D9BF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#phSky)"/>
+  <circle cx="640" cy="110" r="36" fill="#F7F1E6" opacity="0.35"/>
+  <path d="M0 360 L150 230 L270 310 L420 190 L575 305 L700 240 L800 320 L800 500 L0 500 Z" fill="#5A422C" opacity="0.85"/>
+  <path d="M0 400 Q220 345 450 395 T800 385 L800 500 L0 500 Z" fill="#2B2118"/>
+  <path d="M355 395 L380 355 L420 355 L445 395 Z" fill="#C6A477" opacity="0.75"/>
+</svg>

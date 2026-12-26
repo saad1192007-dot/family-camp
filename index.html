@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله — حائل" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:title" content="مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله" />
+  <meta property="og:description" content="لقاء عائلي يجمع أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله في حائل — 2027/1/13" />
+  <meta property="og:image" content="./assets/images/hail-hero.jpg" />
+  <title>مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://vtbpjswgnuhottaxqozj.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/navbar.css" />
+  <link rel="stylesheet" href="./css/homepage.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="home" class="has-hero">
+  <header id="siteNavbar" class="site-navbar">
+    <div class="container navbar-inner">
+      <div class="navbar-right-actions">
+        <div class="navbar-auth">
+          <button type="button" class="nav-login-link" data-open-auth="signin">دخول</button>
+          <button type="button" class="nav-signup-btn" data-open-auth="signup">تسجيل</button>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="./index.html" class="nav-link is-active">الرئيسية</a></li>
+        <li><a href="./members.html" class="nav-link">الأعضاء</a></li>
+        <li><a href="./announcements.html" class="nav-link">الفعاليات والإعلانات</a></li>
+        <li><a href="./gallery.html" class="nav-link">معرض الصور</a></li>
+      </ul>
+      <a href="./index.html" class="navbar-brand" aria-label="الصفحة الرئيسية">
+        <span class="navbar-brand-title">مخيم البدر</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- الواجهة الرئيسية -->
+    <section id="heroSection" class="hero-section" aria-label="الواجهة الرئيسية للمخيم">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <img
+          id="heroCustomLogo"
+          src=""
+          alt="شعار المخيم"
+          class="hero-custom-logo hidden"
+        />
+
+        <h1 class="hero-title">
+          <span id="heroTitleLine1" class="hero-title-line1">مخيم أبناء وأحفاد</span>
+          <span id="heroTitleLine2" class="hero-title-line2">عبدالرحمن وإبراهيم البدر</span>
+          <span id="heroTitleLine3" class="hero-title-line3">رحمهم الله</span>
+        </h1>
+
+        <div id="heroCountdownWrap" class="countdown-wrap">
+          <p id="countdownLabel" class="countdown-label">المتبقي على موعد المخيم — 2027/1/13</p>
+          <div id="countdownGrid" class="countdown-grid" aria-live="polite">
+            <div class="countdown-item">
+              <span id="cdDays" class="countdown-value">00</span>
+              <span class="countdown-unit">يوم</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdHours" class="countdown-value">00</span>
+              <span class="countdown-unit">ساعة</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdMinutes" class="countdown-value">00</span>
+              <span class="countdown-unit">دقيقة</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdSeconds" class="countdown-value">00</span>
+              <span class="countdown-unit">ثانية</span>
+            </div>
+          </div>
+          <div id="countdownStatusBanner" class="countdown-status-banner hidden"></div>
+        </div>
+
+        <div class="hero-actions">
+          <a
+            id="heroMapBtn"
+            href="https://maps.google.com/?q=27.5114,41.7208"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-map-btn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <span id="heroMapBtnText">موقع المخيم</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- كلمة الترحيب -->
+    <section class="welcome-section" aria-labelledby="welcomeTitle">
+      <div class="container">
+        <div class="welcome-editorial">
+          <h2 id="welcomeTitle">أهلاً بكم في مخيم العائلة</h2>
+          <p id="welcomeMessage" class="welcome-message">
+            لقاء عائلي يجمع أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله على المحبة وصلة الرحم في حائل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم أعضاء العائلة (بدون عدّاد إجمالي أو بحث قبل الدخول) -->
+    <section class="home-members-section" aria-labelledby="homeMembersHeading">
+      <div class="container">
+        <div class="members-showcase-header">
+          <div class="members-showcase-title-wrap">
+            <h2 id="homeMembersHeading" class="members-lined-title">أعضاء العائلة</h2>
+            <p class="members-showcase-sub">معاً .. نكمل الرحلة</p>
+          </div>
+        </div>
+
+        <div id="homeMembersContainer">
+          <div class="private-preview-card">
+            <p>قائمة الأعضاء مخصّصة لأفراد العائلة المسجّلين.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-open-auth="signin">تسجيل الدخول</button>
+          </div>
+        </div>
+
+        <div class="members-showcase-footer">
+          <a href="./members.html" class="pill-outline-btn">
+            <span>عرض جميع الأعضاء</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم لوحة الإعلانات المقسّم 50/50 (يمين الإعلانات — يسار صورة جبل حائل الليلية) -->
+    <section class="announcements-split-section" aria-labelledby="homeAnnouncementsHeading">
+      <div class="announcements-split-grid">
+        <div class="announcements-split-panel">
+          <div class="announcements-panel-inner">
+            <div class="announcements-panel-head">
+              <div>
+                <h2 id="homeAnnouncementsHeading">الفعاليات والإعلانات</h2>
+                <p>آخر الفعاليات والأخبار والتحديثات</p>
+              </div>
+              <a href="./announcements.html" class="pill-outline-btn">
+                <span>عرض الكل</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <div id="homeAnnouncementsContainer">
+              <div class="private-preview-card">
+                <p>الفعاليات والإعلانات مخصّصة لأفراد العائلة المسجّلين.</p>
+                <button type="button" class="btn btn-outline btn-sm" data-open-auth="signin">تسجيل الدخول</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="announcements-split-media">
+          <img
+            src="./assets/images/hail-camp-majlis.jpg"
+            alt="جلسة المخيم العائلي في حائل عند الغروب"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- معرض الصور (يظهر فقط عند تفعيله من الإدارة) -->
+    <section id="homeGallerySection" class="section hidden" aria-labelledby="homeGalleryHeading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="homeGalleryHeading" class="section-title">معرض الصور</h2>
+          <a href="./gallery.html" class="section-link">تصفّح المعرض</a>
+        </div>
+        <div id="homeGalleryContainer">
+          <div class="private-preview-card">
+            <p>معرض الصور مخصّص لأفراد العائلة المسجّلين.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-open-auth="signin">تسجيل الدخول</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script>
+    (function () {
+      var target = Date.parse('2027-01-13T00:00:00+03:00');
+      var end = Date.parse('2027-01-15T23:59:59+03:00');
+      function tick() {
+        var now = Date.now();
+        var grid = document.getElementById('countdownGrid');
+        var banner = document.getElementById('countdownStatusBanner');
+        var label = document.getElementById('countdownLabel');
+        if (!grid || !banner) return;
+        if (now < target) {
+          var diff = target - now;
+          var d = Math.floor(diff / 86400000);
+          var h = Math.floor((diff / 3600000) % 24);
+          var m = Math.floor((diff / 60000) % 60);
+          var s = Math.floor((diff / 1000) % 60);
+          document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+          document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+          document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+          document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+        } else {
+          if (label) label.classList.add('hidden');
+          grid.classList.add('hidden');
+          banner.classList.remove('hidden');
+          banner.textContent = now <= end
+            ? 'انطلق المخيم بحمد الله! أهلاً بكم في ربوع حائل'
+            : 'انتهى المخيم بحمد الله — نسأل الله أن يجمعنا دائماً على خير';
+        }
+      }
+      tick();
+      window.__campFallbackTimer = setInterval(tick, 1000);
+    })();
+  </script>
+  <script defer src="./js/modal-ui.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

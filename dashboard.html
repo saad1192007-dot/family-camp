@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم — مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://vtbpjswgnuhottaxqozj.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/navbar.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="dashboard">
+  <header id="siteNavbar" class="site-navbar"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div>
+          <h1>لوحة التحكم</h1>
+          <p>إعدادات الموقع، اعتماد الأعضاء، الإعلانات، المعرض، وسجل التدقيق.</p>
+        </div>
+        <div class="page-banner-actions">
+          <span id="dashHeaderGalleryBadge" class="badge badge-neutral">حالة المعرض: —</span>
+          <a href="./shopping.html" class="btn btn-gold">إدارة المقاضي</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="dashboardGateContainer"></div>
+
+        <div id="dashboardAppContent" class="hidden">
+          <!-- مؤشرات عامة -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-success">
+              <div class="kpi-label">الأعضاء النشطون</div>
+              <div id="dashKpiActiveMembers" class="kpi-value">0 / 40</div>
+              <div class="kpi-sub">الحد الأقصى 40 عضواً</div>
+            </div>
+            <div class="kpi-card kpi-warning">
+              <div class="kpi-label">طلبات بانتظار التفعيل</div>
+              <div id="dashKpiPendingMembers" class="kpi-value">0</div>
+              <div class="kpi-sub">حسابات تحتاج مراجعة المشرف</div>
+            </div>
+            <div class="kpi-card kpi-highlight">
+              <div class="kpi-label">الفعاليات والإعلانات</div>
+              <div id="dashKpiAnnouncements" class="kpi-value">0</div>
+              <div class="kpi-sub">منشورة ومسودات</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ألبومات وصور المعرض</div>
+              <div id="dashKpiPhotos" class="kpi-value">0</div>
+              <div class="kpi-sub">مخزّنة في حاوية خاصة محمية</div>
+            </div>
+          </div>
+
+          <!-- التبويبات -->
+          <div class="dashboard-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+            <button type="button" class="dashboard-tab is-active" data-dash-tab="settings" role="tab" aria-selected="true">
+              إعدادات الموقع والمعاينة
+            </button>
+            <button type="button" class="dashboard-tab" data-dash-tab="members" role="tab" aria-selected="false">
+              إدارة الأعضاء
+            </button>
+            <button type="button" class="dashboard-tab" data-dash-tab="announcements" role="tab" aria-selected="false">
+              الفعاليات والإعلانات
+            </button>
+            <button type="button" class="dashboard-tab" data-dash-tab="gallery" role="tab" aria-selected="false">
+              المعرض والألبومات
+            </button>
+            <button type="button" class="dashboard-tab" data-dash-tab="audit" role="tab" aria-selected="false">
+              سجل التدقيق
+            </button>
+          </div>
+
+          <!-- التبويب 1: إعدادات الموقع والمعاينة المباشرة -->
+          <section id="panelSettings" class="dashboard-panel is-active">
+            <div class="settings-layout">
+              <form id="siteSettingsForm" class="card">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1.25rem;">تخصيص هوية ومحتوى الموقع</h2>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setTitleLine1" class="form-label">سطر العنوان الأول</label>
+                    <input id="setTitleLine1" type="text" class="form-control" maxlength="80" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTitleLine2" class="form-label">سطر العنوان الرئيسي</label>
+                    <input id="setTitleLine2" type="text" class="form-control" maxlength="80" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTitleLine3" class="form-label">سطر العنوان الثالث</label>
+                    <input id="setTitleLine3" type="text" class="form-control" maxlength="80" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setLocationName" class="form-label">اسم الموقع / المنطقة</label>
+                    <input id="setLocationName" type="text" class="form-control" maxlength="120" required />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setWelcomeTitle" class="form-label">عنوان قسم الترحيب</label>
+                    <input id="setWelcomeTitle" type="text" class="form-control" maxlength="120" required />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setWelcomeMessage" class="form-label">رسالة الترحيب</label>
+                    <textarea id="setWelcomeMessage" class="form-textarea" rows="4" maxlength="2000" required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="setCampStart" class="form-label">موعد بداية المخيم (بتوقيت السعودية +03:00)</label>
+                    <input id="setCampStart" type="datetime-local" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCampEnd" class="form-label">موعد نهاية المخيم (بتوقيت السعودية +03:00)</label>
+                    <input id="setCampEnd" type="datetime-local" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCountdownLabel" class="form-label">عنوان العد التنازلي</label>
+                    <input id="setCountdownLabel" type="text" class="form-control" maxlength="80" required />
+                  </div>
+                  <div class="form-group" style="justify-content: center;">
+                    <label class="toggle-switch">
+                      <input id="setCountdownEnabled" type="checkbox" />
+                      <span class="toggle-track"></span>
+                      <span>إظهار العد التنازلي في الواجهة</span>
+                    </label>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setMapUrl" class="form-label">رابط موقع المخيم (Google Maps URL)</label>
+                    <input id="setMapUrl" type="url" class="form-control" placeholder="https://maps.google.com/?q=27.5114,41.7208" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setMapBtnLabel" class="form-label">نص زر الموقع</label>
+                    <input id="setMapBtnLabel" type="text" class="form-control" maxlength="50" required />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setFooterNote" class="form-label">نص التذييل</label>
+                    <input id="setFooterNote" type="text" class="form-control" maxlength="200" required />
+                  </div>
+
+                  <div class="form-group full-width" style="padding: 1rem; border-radius: 10px; background: var(--color-ivory); border: 1px solid var(--color-border);">
+                    <label class="toggle-switch">
+                      <input id="setGalleryEnabled" type="checkbox" />
+                      <span class="toggle-track"></span>
+                      <span><strong>تفعيل معرض الصور للأعضاء (ON / OFF)</strong> — عند الإغلاق تُمنع القراءة عبر سياسات PostgreSQL و Storage</span>
+                    </label>
+                  </div>
+
+                  <div class="form-group media-upload-card">
+                    <label for="setLogoInput" class="form-label">شعار مخصص (اختياري)</label>
+                    <input id="setLogoInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                    <span id="setLogoInfo" class="form-hint">يُعرض الاسم فقط افتراضياً دون شعار.</span>
+                    <button id="resetLogoBtn" type="button" class="btn-soft-reset">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4h8v2" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                      </svg>
+                      <span>إزالة الشعار</span>
+                    </button>
+                  </div>
+
+                  <div class="form-group media-upload-card">
+                    <label for="setHeroBgInput" class="form-label">تغيير خلفية الواجهة الرئيسية (اختياري)</label>
+                    <input id="setHeroBgInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                    <span id="setHeroBgInfo" class="form-hint">JPG / PNG / WebP — تُضغط تلقائياً</span>
+                    <button id="resetHeroBgBtn" type="button" class="btn-soft-reset">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      <span>استعادة خلفية حائل الافتراضية</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                  <button id="saveSettingsBtn" type="submit" class="btn btn-primary btn-lg">
+                    حفظ جميع الإعدادات
+                  </button>
+                </div>
+              </form>
+
+              <!-- المعاينة المباشرة (Live Preview) -->
+              <aside class="live-preview-sticky" aria-label="المعاينة المباشرة للواجهة">
+                <div class="live-preview-frame">
+                  <div class="live-preview-badge">
+                    <span>معاينة مباشرة (قبل الحفظ)</span>
+                    <span id="previewGalleryStateBadge" class="badge badge-neutral">المعرض مغلق</span>
+                  </div>
+                  <div id="previewHeroBox" class="live-preview-hero">
+                    <img id="previewLogoImg" src="" alt="معاينة الشعار" class="live-preview-logo hidden" />
+                    <div class="live-preview-title">
+                      <small id="previewTitleLine1">مخيم أبناء وأحفاد</small>
+                      <strong id="previewTitleLine2">عبدالرحمن وإبراهيم البدر</strong>
+                      <small id="previewTitleLine3">رحمهم الله</small>
+                    </div>
+                    <div id="previewCountdownBadge" class="live-preview-countdown">المتبقي على موعد المخيم</div>
+                    <div class="live-preview-btns">
+                      <span id="previewMapBtn" class="live-preview-btn-pill">موقع المخيم</span>
+                    </div>
+                  </div>
+                  <div class="live-preview-welcome">
+                    <h4 id="previewWelcomeTitle">أهلاً بكم في مخيم العائلة</h4>
+                    <p id="previewWelcomeMsg"></p>
+                  </div>
+                  <div id="previewFooterNote" class="live-preview-footer"></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- التبويب 2: إدارة الأعضاء -->
+          <section id="panelMembers" class="dashboard-panel">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label for="adminMemberSearch" class="sr-only">ابحث في الأعضاء</label>
+                <input
+                  id="adminMemberSearch"
+                  type="search"
+                  class="form-control search-input"
+                  placeholder="ابحث بالاسم أو البريد أو المدينة..."
+                />
+              </div>
+              <div class="filter-pills">
+                <button type="button" class="filter-pill is-active" data-admin-member-filter="all">الكل</button>
+                <button type="button" class="filter-pill" data-admin-member-filter="pending">بانتظار الموافقة</button>
+                <button type="button" class="filter-pill" data-admin-member-filter="active">نشط</button>
+                <button type="button" class="filter-pill" data-admin-member-filter="suspended">موقوف</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>العضو</th>
+                    <th>البريد والجوال</th>
+                    <th>الصلاحية</th>
+                    <th>حالة الحساب</th>
+                    <th>الحضور</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMembersTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- التبويب 3: إدارة الفعاليات والإعلانات -->
+          <section id="panelAnnouncements" class="dashboard-panel">
+            <div class="toolbar">
+              <h2 style="font-size: 1.2rem; margin: 0;">إدارة الفعاليات والإعلانات</h2>
+              <button id="dashNewAnnBtn" type="button" class="btn btn-primary">+ إعلان / فعالية جديدة</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>العنوان</th>
+                    <th>التصنيف والأهمية</th>
+                    <th>الحالة</th>
+                    <th>تاريخ النشر</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAnnouncementsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- التبويب 4: إدارة المعرض والألبومات -->
+          <section id="panelGallery" class="dashboard-panel">
+            <div class="card" style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+              <div>
+                <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">التحكم العام في معرض الصور</h2>
+                <p id="dashGalleryQuickLabel" class="section-subtitle" style="font-size: 0.9rem;">—</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <label class="toggle-switch">
+                  <input id="dashGalleryQuickToggle" type="checkbox" />
+                  <span class="toggle-track"></span>
+                  <span>فتح المعرض للأعضاء</span>
+                </label>
+                <button id="dashNewAlbumBtn" type="button" class="btn btn-primary">+ ألبوم جديد</button>
+              </div>
+            </div>
+
+            <div id="adminAlbumsGrid" class="admin-albums-grid"></div>
+          </section>
+
+          <!-- التبويب 5: سجل التدقيق -->
+          <section id="panelAudit" class="dashboard-panel">
+            <div class="toolbar">
+              <div>
+                <h2 style="font-size: 1.2rem; margin: 0;">سجل التدقيق الأمني (Audit Logs)</h2>
+                <span class="form-hint">يُوثّق تلقائياً عبر مشغّلات قاعدة البيانات ولا يمكن تعديله أو حذفه.</span>
+              </div>
+              <button id="refreshAuditBtn" type="button" class="btn btn-outline btn-sm">تحديث السجل</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الوقت</th>
+                    <th>العملية</th>
+                    <th>الجدول</th>
+                    <th>التفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة / تعديل إعلان من لوحة التحكم -->
+  <div id="dashAnnModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dashAnnModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dashAnnModalTitle">إعلان جديد</h3>
+        <button id="closeDashAnnModal" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="dashAnnForm">
+        <input id="dashAnnId" type="hidden" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="dashAnnTitle" class="form-label">عنوان الإعلان</label>
+            <input id="dashAnnTitle" type="text" class="form-control" maxlength="160" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dashAnnCategory" class="form-label">التصنيف</label>
+              <select id="dashAnnCategory" class="form-select">
+                <option value="general">عام (إعلان عام)</option>
+                <option value="activity">فعالية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dashAnnPriority" class="form-label">الأهمية</label>
+              <select id="dashAnnPriority" class="form-select">
+                <option value="normal">عادي</option>
+                <option value="important">مهم</option>
+                <option value="urgent">عاجل</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dashAnnContent" class="form-label">المحتوى</label>
+            <textarea id="dashAnnContent" class="form-textarea" rows="5" maxlength="5000" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="dashAnnScheduledAt" class="form-label">تاريخ وموعد النشر / الجدولة (بتوقيت السعودية)</label>
+            <input id="dashAnnScheduledAt" type="datetime-local" class="form-control" dir="ltr" />
+            <div class="schedule-presets" role="group" aria-label="خيارات جدولة سريعة">
+              <button type="button" class="schedule-preset-btn" data-dash-ann-schedule="now">الآن (فوري)</button>
+              <button type="button" class="schedule-preset-btn" data-dash-ann-schedule="1">غداً</button>
+              <button type="button" class="schedule-preset-btn" data-dash-ann-schedule="2">بعد يومين</button>
+              <button type="button" class="schedule-preset-btn" data-dash-ann-schedule="7">بعد أسبوع</button>
+            </div>
+            <span id="dashAnnScheduleHint" class="form-hint">اتركه فارغاً للنشر الفوري الآن، أو اختر تاريخاً مستقبلياً لينزل تلقائياً في موعده.</span>
+          </div>
+          <div class="form-group">
+            <label for="dashAnnImagesInput" class="form-label">صور مرفقة في الإعلان (اختياري — حتى 6 صور)</label>
+            <input id="dashAnnImagesInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="form-control" />
+            <span id="dashAnnImagesInfo" class="form-hint">تُضغط الصور تلقائياً وتُحفظ بشكل خاص لأفراد العائلة فقط.</span>
+            <div id="dashAnnImagesPreview" class="ann-upload-grid hidden"></div>
+          </div>
+          <div class="form-grid">
+            <label class="form-check">
+              <input id="dashAnnPinned" type="checkbox" />
+              <span>تثبيت في الأعلى</span>
+            </label>
+            <label class="form-check">
+              <input id="dashAnnPublished" type="checkbox" checked />
+              <span>تفعيل النشر للأعضاء (فوراً أو في الموعد المحدد)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelDashAnnBtn" type="button" class="btn btn-outline">إلغاء</button>
+          <button id="saveDashAnnBtn" type="submit" class="btn btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل ألبوم مع رفع الغلاف -->
+  <div id="dashAlbumModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dashAlbumModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dashAlbumModalTitle">ألبوم جديد</h3>
+        <button id="closeDashAlbumModal" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="dashAlbumForm">
+        <input id="dashAlbumId" type="hidden" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="dashAlbumTitle" class="form-label">اسم الألبوم</label>
+            <input id="dashAlbumTitle" type="text" class="form-control" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label for="dashAlbumDesc" class="form-label">وصف الألبوم</label>
+            <textarea id="dashAlbumDesc" class="form-textarea" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dashAlbumOrder" class="form-label">ترتيب العرض</label>
+              <input id="dashAlbumOrder" type="number" class="form-control" value="0" />
+            </div>
+            <div class="form-group" style="justify-content: center;">
+              <label class="form-check">
+                <input id="dashAlbumVisible" type="checkbox" checked />
+                <span>مرئي للأعضاء عند فتح المعرض</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="dashAlbumCoverInput" class="form-label">صورة غلاف الألبوم (اختياري)</label>
+            <input id="dashAlbumCoverInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+            <span id="dashAlbumCoverInfo" class="form-hint">تُحفظ داخل الحاوية الخاصة gallery-photos.</span>
+            <div class="upload-preview-box">
+              <img id="dashAlbumCoverPreview" src="./assets/images/photo-placeholder.svg" alt="معاينة غلاف الألبوم" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelDashAlbumBtn" type="button" class="btn btn-outline">إلغاء</button>
+          <button id="saveDashAlbumBtn" type="submit" class="btn btn-primary">حفظ الألبوم</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل اسم وصورة الوجه لعضو (للمشرفين) -->
+  <div id="dashMemberModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dashMemberModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dashMemberModalTitle">تعديل الاسم وصورة الوجه للعضو</h3>
+        <button id="closeDashMemberModal" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="dashMemberForm">
+        <input id="dashMemberEditId" type="hidden" />
+        <div class="modal-body">
+          <div class="face-cropper-box">
+            <div class="face-cropper-top">
+              <div id="dashMemberFaceStage" class="face-cropper-stage" title="اسحب الصورة لتوسيط الوجه">
+                <canvas id="dashMemberFaceCanvas" class="face-cropper-canvas"></canvas>
+                <div class="face-cropper-guide" aria-hidden="true"></div>
+              </div>
+              <div class="face-cropper-controls">
+                <label for="dashMemberAvatarInput" class="form-label">صورة الوجه (مربع 1:1)</label>
+                <input id="dashMemberAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                <div class="face-zoom-row">
+                  <label for="dashMemberFaceZoom">التقريب</label>
+                  <input id="dashMemberFaceZoom" type="range" min="1" max="2.5" step="0.05" value="1" disabled />
+                </div>
+                <span id="dashMemberAvatarInfo" class="form-hint">اختر صورة الشخص وحرّكها داخل الإطار البيضاوي لضبط الوجه فقط.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dashMemberEditName" class="form-label">الاسم الكامل</label>
+              <input id="dashMemberEditName" type="text" class="form-control" maxlength="100" required />
+            </div>
+            <div class="form-group">
+              <label for="dashMemberEditDisplayName" class="form-label">الكنية (اختياري)</label>
+              <input id="dashMemberEditDisplayName" type="text" class="form-control" maxlength="60" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelDashMemberBtn" type="button" class="btn btn-outline">إلغاء</button>
+          <button id="saveDashMemberBtn" type="submit" class="btn btn-primary">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script defer src="./js/modal-ui.js"></script>
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

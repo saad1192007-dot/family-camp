@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الفعاليات والإعلانات — مخيم أبناء وأحفاد عبدالرحمن وإبراهيم البدر رحمهم الله</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://vtbpjswgnuhottaxqozj.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/navbar.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="announcements">
+  <header id="siteNavbar" class="site-navbar"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div>
+          <h1>الفعاليات والإعلانات</h1>
+          <p>آخر الفعاليات والتنبيهات الخاصة بالمخيم.</p>
+        </div>
+        <div class="page-banner-actions">
+          <button id="openNewAnnouncementBtn" type="button" class="btn btn-gold hidden">
+            + إعلان جديد
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="announcementsGateContainer"></div>
+
+        <div id="announcementsAppContent" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label for="announcementSearchInput" class="sr-only">ابحث في الفعاليات والإعلانات</label>
+              <input
+                id="announcementSearchInput"
+                type="search"
+                class="form-control search-input"
+                placeholder="ابحث في الفعاليات والإعلانات..."
+              />
+            </div>
+            <div class="filter-pills" role="group" aria-label="تصفية حسب التصنيف">
+              <button type="button" class="filter-pill is-active" data-category-filter="all">الكل</button>
+              <button type="button" class="filter-pill" data-category-filter="activity">الفعاليات</button>
+              <button type="button" class="filter-pill" data-category-filter="general">عام</button>
+            </div>
+          </div>
+
+          <div id="announcementsList" class="announcements-list">
+            <div class="state-box">
+              <div class="loading-spinner" aria-hidden="true"></div>
+              <p>جارٍ تحميل الإعلانات...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة / تعديل إعلان (للمشرفين فقط) -->
+  <div id="announcementModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="announcementModalTitle">إضافة إعلان جديد</h3>
+        <button id="closeAnnouncementModal" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="announcementForm">
+        <input id="annId" type="hidden" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="annTitle" class="form-label">عنوان الإعلان</label>
+            <input id="annTitle" type="text" class="form-control" maxlength="160" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="annCategory" class="form-label">التصنيف</label>
+              <select id="annCategory" class="form-select">
+                <option value="general">عام (إعلان عام)</option>
+                <option value="activity">فعالية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="annPriority" class="form-label">درجة الأهمية</label>
+              <select id="annPriority" class="form-select">
+                <option value="normal">عادي</option>
+                <option value="important">مهم</option>
+                <option value="urgent">عاجل</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="annContent" class="form-label">نص الإعلان</label>
+            <textarea id="annContent" class="form-textarea" rows="5" maxlength="5000" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="annScheduledAt" class="form-label">تاريخ وموعد النشر / الجدولة (بتوقيت السعودية)</label>
+            <input id="annScheduledAt" type="datetime-local" class="form-control" dir="ltr" />
+            <div class="schedule-presets" role="group" aria-label="خيارات جدولة سريعة">
+              <button type="button" class="schedule-preset-btn" data-ann-schedule="now">الآن (فوري)</button>
+              <button type="button" class="schedule-preset-btn" data-ann-schedule="1">غداً</button>
+              <button type="button" class="schedule-preset-btn" data-ann-schedule="2">بعد يومين</button>
+              <button type="button" class="schedule-preset-btn" data-ann-schedule="7">بعد أسبوع</button>
+            </div>
+            <span id="annScheduleHint" class="form-hint">اتركه فارغاً للنشر الفوري الآن، أو اختر تاريخاً مستقبلياً لينزل الإعلان تلقائياً في موعده.</span>
+          </div>
+          <div class="form-group">
+            <label for="annImagesInput" class="form-label">صور مرفقة في الإعلان (اختياري — حتى 6 صور)</label>
+            <input id="annImagesInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="form-control" />
+            <span id="annImagesInfo" class="form-hint">تُضغط الصور تلقائياً وتُحفظ بشكل خاص لأفراد العائلة فقط.</span>
+            <div id="annImagesPreview" class="ann-upload-grid hidden"></div>
+          </div>
+          <div class="form-grid">
+            <label class="form-check">
+              <input id="annPinned" type="checkbox" />
+              <span>تثبيت الإعلان في الأعلى</span>
+            </label>
+            <label class="form-check">
+              <input id="annPublished" type="checkbox" checked />
+              <span>تفعيل النشر للأعضاء (فوراً أو في الموعد المحدد)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelAnnouncementBtn" type="button" class="btn btn-outline">إلغاء</button>
+          <button id="saveAnnouncementBtn" type="submit" class="btn btn-primary">حفظ الإعلان</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- عارض صور الإعلانات بالحجم الكامل -->
+  <div id="annLightbox" class="ann-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عرض صورة الإعلان">
+    <button id="annLightboxClose" type="button" class="ann-lightbox-close" aria-label="إغلاق">×</button>
+    <button id="annLightboxPrev" type="button" class="ann-lightbox-nav ann-lightbox-prev" aria-label="الصورة السابقة">‹</button>
+    <button id="annLightboxNext" type="button" class="ann-lightbox-nav ann-lightbox-next" aria-label="الصورة التالية">›</button>
+    <div class="ann-lightbox-inner">
+      <img id="annLightboxImg" class="ann-lightbox-img" src="" alt="صورة الإعلان" />
+      <div id="annLightboxCaption" class="ann-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script defer src="./js/modal-ui.js"></script>
+  <script type="module" src="./js/announcements.js"></script>
+</body>
+</html>

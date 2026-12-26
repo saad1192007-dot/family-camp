@@ -1,0 +1,491 @@
+/* ==========================================================================
+   شريط التنقل العلوي (RTL):
+   - اليمين العلوي (بداية RTL): إجراءات الدخول ("دخول" و "تسجيل") أو الحساب + زر الجوال
+   - الوسط: روابط القوائم (الرئيسية، الأعضاء، الإعلانات، معرض الذكريات، والمشرفون)
+   - اليسار العلوي (نهاية RTL): الشعار واسم "مخيم البدر"
+   ========================================================================== */
+
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  height: var(--navbar-height);
+  background-color: var(--color-espresso);
+  border-bottom: 1px solid rgba(198, 164, 119, 0.16);
+  transition: background-color var(--transition-base), border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+body.has-hero .site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(22, 16, 12, 0.68) 0%, rgba(22, 16, 12, 0.28) 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.has-hero .site-navbar.is-scrolled {
+  background: rgba(24, 18, 13, 0.94);
+  border-bottom-color: rgba(198, 164, 119, 0.24);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.site-navbar .container {
+  max-width: 1240px;
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+/* اليمين العلوي في RTL: زر الهاتف + خيارات الدخول/الحساب */
+.navbar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.nav-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: rgba(247, 241, 230, 0.92);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nav-login-link:hover {
+  color: var(--color-sand-gold-light);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.38rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(198, 164, 119, 0.18);
+  border: 1px solid rgba(198, 164, 119, 0.45);
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-signup-btn:hover {
+  background-color: var(--color-sand-gold);
+  border-color: var(--color-sand-gold);
+  color: var(--color-espresso);
+}
+
+.nav-user-pill {
+  color: rgba(247, 241, 230, 0.94);
+  font-size: 0.86rem;
+  font-weight: 600;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* القائمة المنسدلة لحساب المستخدم (أيقونة الرجل + مرحباً بالاسم + سهم) */
+.nav-user-menu {
+  position: relative;
+}
+
+.nav-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.3rem 0.7rem 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(198, 164, 119, 0.14);
+  border: 1px solid rgba(198, 164, 119, 0.38);
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-user-trigger:hover,
+.nav-user-menu.is-open .nav-user-trigger {
+  background-color: rgba(198, 164, 119, 0.24);
+  border-color: var(--color-sand-gold);
+}
+
+.nav-user-avatar-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(198, 164, 119, 0.24);
+  border: 1px solid rgba(198, 164, 119, 0.55);
+  color: var(--color-sand-gold-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nav-user-avatar-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-user-greeting {
+  max-width: 165px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-user-chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--color-sand-gold-light);
+  transition: transform 0.22s ease;
+  flex-shrink: 0;
+}
+
+.nav-user-menu.is-open .nav-user-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  z-index: 1250;
+  min-width: 230px;
+  padding: 0.55rem;
+  border-radius: 14px;
+  background: rgba(31, 24, 18, 0.96);
+  border: 1px solid rgba(198, 164, 119, 0.36);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+.nav-user-menu.is-open .nav-user-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateY(0);
+}
+
+.nav-dropdown-header {
+  padding: 0.55rem 0.7rem 0.7rem;
+  border-bottom: 1px solid rgba(198, 164, 119, 0.18);
+  margin-bottom: 0.4rem;
+}
+
+.nav-dropdown-header .badge {
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.nav-dropdown-name {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.nav-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-dropdown-item:hover {
+  background-color: rgba(198, 164, 119, 0.16);
+  color: var(--color-sand-gold-light);
+}
+
+.nav-dropdown-item svg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-sand-gold);
+  flex-shrink: 0;
+}
+
+.nav-dropdown-divider {
+  height: 1px;
+  background-color: rgba(198, 164, 119, 0.18);
+  margin: 0.4rem 0;
+}
+
+.nav-dropdown-item-danger {
+  color: #F4ACA4;
+}
+
+.nav-dropdown-item-danger svg {
+  color: #F4ACA4;
+}
+
+.nav-dropdown-item-danger:hover {
+  background-color: rgba(166, 52, 41, 0.24);
+  color: #FFD5D0;
+}
+
+/* الوسط: روابط القوائم بدون تزاحم أو اقتصاص */
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.15rem;
+  color: rgba(247, 241, 230, 0.82);
+  font-family: var(--font-heading);
+  font-size: 0.89rem;
+  font-weight: 500;
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background-color: var(--color-sand-gold);
+}
+
+.nav-link-admin {
+  color: var(--color-sand-gold-light);
+}
+
+/* اليسار العلوي في RTL: شعار واسم مخيم البدر */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  color: var(--color-ivory);
+  flex-shrink: 0;
+}
+
+.navbar-brand:hover {
+  color: var(--color-sand-gold-light);
+}
+
+.navbar-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(222, 194, 154, 0.48);
+  background-color: var(--color-dark-brown);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(198, 164, 119, 0.1);
+  cursor: zoom-in;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.navbar-brand:hover .navbar-logo {
+  transform: scale(1.03);
+  border-color: rgba(222, 194, 154, 0.78);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), 0 0 0 4px rgba(198, 164, 119, 0.16);
+}
+
+.navbar-brand-title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-ivory);
+  white-space: nowrap;
+}
+
+/* زر القائمة للهواتف */
+.navbar-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(247, 241, 230, 0.28);
+  background-color: rgba(25, 19, 14, 0.35);
+  color: var(--color-ivory);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.navbar-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* الدرج الجانبي للهواتف (Mobile Drawer) */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(16, 12, 8, 0.65);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.mobile-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  width: min(300px, 84vw);
+  background-color: var(--color-espresso);
+  color: var(--color-ivory);
+  border-left: 1px solid rgba(198, 164, 119, 0.24);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  overflow-y: auto;
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(198, 164, 119, 0.18);
+}
+
+.mobile-drawer-header .navbar-logo {
+  width: 44px;
+  height: 44px;
+}
+
+.mobile-drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.22);
+  background: transparent;
+  color: var(--color-ivory);
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-list .nav-link {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  font-size: 0.98rem;
+  border-radius: var(--radius-sm);
+}
+
+.mobile-nav-list .nav-link.is-active {
+  background-color: rgba(198, 164, 119, 0.14);
+}
+
+.mobile-nav-list .nav-link.is-active::after {
+  display: none;
+}
+
+.mobile-drawer-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(198, 164, 119, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
